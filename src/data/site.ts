@@ -85,7 +85,7 @@ export const site: SiteData = {
     email: "ok.adolf2024@gmail.com",
     address: "Capital Shoppers Plaza, Nakasero — Suite No. 320, Kampala, Uganda",
     hours: "Mon – Fri: 8:00 AM – 6:00 PM · Sat: 9:00 AM – 2:00 PM", // TODO: confirm
-    formspreeId: "xojzaqwn",
+    formspreeId: "mvznpwdj",
   },
 
   about: {

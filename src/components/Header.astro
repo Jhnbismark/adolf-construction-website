@@ -1,0 +1,202 @@
+---
+/**
+ * Header.astro — sticky site header.
+ *
+ * Logo (uses /public/logo.png, supplied by the client) + nav links to every
+ * page + a "Request a Quote" CTA. Collapses to a hamburger menu on mobile.
+ * The only JavaScript on the site, alongside the contact form, is the small
+ * vanilla toggle at the bottom of this file.
+ */
+import { site } from "../data/site.ts";
+
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+// Highlight the active link. Normalise trailing slashes for matching.
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-charcoal-600/70 bg-charcoal-950/80 backdrop-blur-xl transition-all duration-300 supports-[backdrop-filter]:bg-charcoal-950/55"
+>
+  <!-- Thin metallic gold accent line along the very top -->
+  <div
+    class="h-[3px] w-full"
+    style="background: var(--gradient-gold); background-size: 200% auto;"
+  >
+  </div>
+
+  <div
+    class="container-x flex h-24 items-center justify-between gap-4 transition-all duration-300"
+    id="header-bar"
+  >
+    <!-- Logo / brand -->
+    <a
+      href="/"
+      class="group flex items-center gap-3 shrink-0"
+      aria-label={`${site.company.name} — home`}
+    >
+      <span class="relative inline-flex">
+        <span
+          class="absolute inset-0 -z-10 rounded-full bg-gold/25 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"
+        ></span>
+        <img
+          src="/logo.png"
+          alt={`${site.company.name} logo`}
+          width="64"
+          height="64"
+          class="h-16 w-16 object-contain transition-transform duration-500 group-hover:scale-105"
+        />
+      </span>
+      <span
+        class="font-display text-base font-semibold uppercase leading-tight tracking-wide text-cream transition-colors group-hover:text-gold-200 sm:text-lg"
+      >
+        {site.company.shortName}
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class:list={[
+              "nav-link relative font-display text-sm uppercase tracking-widest transition-colors hover:text-gold",
+              isActive(item.href) ? "text-gold is-active" : "text-cream-muted",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/contact" class="btn btn-primary !py-2.5 !px-5 !text-sm">
+        Request a Quote
+      </a>
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <button
+      id="nav-toggle"
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded text-cream lg:hidden"
+      aria-label="Toggle navigation menu"
+      aria-controls="mobile-nav"
+      aria-expanded="false"
+    >
+      <svg
+        id="icon-open"
+        xmlns="http://www.w3.org/2000/svg"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="4" x2="20" y1="6" y2="6"></line>
+        <line x1="4" x2="20" y1="12" y2="12"></line>
+        <line x1="4" x2="20" y1="18" y2="18"></line>
+      </svg>
+      <svg
+        id="icon-close"
+        class="hidden"
+        xmlns="http://www.w3.org/2000/svg"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="18" x2="6" y1="6" y2="18"></line>
+        <line x1="6" x2="18" y1="6" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile nav panel -->
+  <nav
+    id="mobile-nav"
+    class="hidden border-t border-charcoal-600 bg-charcoal-900 lg:hidden"
+    aria-label="Mobile"
+  >
+    <div class="container-x flex flex-col py-4">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? "page" : undefined}
+            class:list={[
+              "border-b border-charcoal-700 py-3 font-display text-sm uppercase tracking-widest transition-colors hover:text-gold",
+              isActive(item.href) ? "text-gold" : "text-cream-muted",
+            ]}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+      <a href="/contact" class="btn btn-primary mt-4 w-full">Request a Quote</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+  /* Animated gold underline that grows from the left on hover/active */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.55rem;
+    height: 1.5px;
+    width: 100%;
+    background: linear-gradient(to right, var(--color-gold), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+</style>
+
+<script>
+  // Mobile nav toggle — the only nav-related JS on the site.
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("mobile-nav");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    iconOpen?.classList.toggle("hidden", isOpen);
+    iconClose?.classList.toggle("hidden", !isOpen);
+  });
+
+  // Subtle header condense on scroll — adds depth as the page moves.
+  const header = document.getElementById("site-header");
+  const bar = document.getElementById("header-bar");
+  const onScroll = () => {
+    const scrolled = window.scrollY > 24;
+    header?.classList.toggle("shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]", scrolled);
+    bar?.classList.toggle("h-20", scrolled);
+    bar?.classList.toggle("h-24", !scrolled);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+</script>

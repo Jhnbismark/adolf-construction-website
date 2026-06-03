@@ -1,0 +1,51 @@
+---
+/**
+ * Projects (/projects) — gallery grid of every project from site.ts.
+ */
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site.ts";
+
+const title = `Our Projects | ${site.company.shortName}`;
+const description =
+  "A selection of construction, materials supply, logistics, site works, and renovation projects delivered by Adolf Construction & Logistics across Uganda.";
+---
+
+<Layout title={title} description={description}>
+  <PageHero
+    eyebrow="Selected Work"
+    title="Our Projects"
+    lead="A snapshot of the work we deliver — from foundations and structural works to logistics, surveying, and finishing across Uganda."
+  />
+
+  <section class="py-24">
+    <div class="container-x">
+      <div
+        class="reveal grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        data-reveal-stagger
+      >
+        {
+          site.projects.map((project, i) => (
+            <ProjectCard project={project} eager={i < 3} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="relative overflow-hidden border-t border-charcoal-600 bg-charcoal-900">
+    <div class="glow-spot left-1/2 top-0 h-[26rem] w-[40rem] -translate-x-1/2"></div>
+    <div class="reveal relative container-x flex flex-col items-center gap-7 py-24 text-center">
+      <h2 class="max-w-2xl text-3xl font-bold uppercase text-cream sm:text-4xl">
+        Your project <span class="text-gradient-gold">could be next.</span>
+      </h2>
+      <a href="/contact" class="btn btn-primary">
+        Start a Conversation
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </section>
+</Layout>

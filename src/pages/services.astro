@@ -1,0 +1,50 @@
+---
+/**
+ * Services (/services) — full grid of every service from site.ts.
+ */
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site.ts";
+
+const title = `Our Services | ${site.company.shortName}`;
+const description =
+  "Building & construction, materials supply, logistics, renovation, project management, and site works — delivered across Uganda by Adolf Construction & Logistics.";
+---
+
+<Layout title={title} description={description}>
+  <PageHero
+    eyebrow="What We Do"
+    title="Our Services"
+    lead="From groundworks to finishing, materials to haulage — a complete construction capability under one roof."
+  />
+
+  <section class="py-24">
+    <div class="container-x">
+      <div
+        class="reveal grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        data-reveal-stagger
+      >
+        {site.services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section class="relative overflow-hidden border-t border-charcoal-600 bg-charcoal-900">
+    <div class="glow-spot left-1/2 top-0 h-[26rem] w-[40rem] -translate-x-1/2"></div>
+    <div class="reveal relative container-x flex flex-col items-center gap-7 py-24 text-center">
+      <h2 class="max-w-2xl text-3xl font-bold uppercase text-cream sm:text-4xl">
+        Need one service <span class="text-gradient-gold">or all of them?</span>
+      </h2>
+      <p class="max-w-xl text-cream-muted">
+        Tell us about your project and we'll recommend the right approach.
+      </p>
+      <a href="/contact" class="btn btn-primary">
+        Request a Quote
+        <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+  </section>
+</Layout>

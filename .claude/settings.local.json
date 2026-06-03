@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p src/data src/components src/layouts src/pages src/styles public)",
+      "Bash(mv site.ts src/data/site.ts)",
+      "Bash(npm run *)"
+    ]
+  }
+}

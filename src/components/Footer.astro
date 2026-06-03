@@ -1,0 +1,108 @@
+---
+/**
+ * Footer.astro — company name, tagline, contact summary, social links
+ * (only the non-empty ones from site.ts), and a dynamic-year copyright.
+ */
+import { site } from "../data/site.ts";
+import Icon from "./Icon.astro";
+
+const year = new Date().getFullYear();
+
+// Render only social links that have a URL (per the site.ts contract).
+const activeSocials = site.social.filter((s) => s.url.trim() !== "");
+
+// Build a tel: href by stripping spaces from the phone number.
+const telHref = `tel:${site.contact.phonePrimary.replace(/\s+/g, "")}`;
+---
+
+<footer class="border-t border-charcoal-600 bg-charcoal-900">
+  <div class="gold-rule"></div>
+  <div class="container-x grid gap-10 py-14 md:grid-cols-3">
+    <!-- Brand -->
+    <div>
+      <div class="flex items-center gap-3">
+        <img
+          src="/logo.png"
+          alt={`${site.company.name} logo`}
+          width="56"
+          height="56"
+          class="h-14 w-14 object-contain"
+        />
+        <span
+          class="font-display text-lg font-semibold uppercase tracking-wide text-cream"
+          >{site.company.shortName}</span
+        >
+      </div>
+      <p class="mt-4 max-w-xs text-sm leading-relaxed text-cream-muted">
+        {site.company.tagline}
+      </p>
+    </div>
+
+    <!-- Contact summary -->
+    <div>
+      <h3 class="text-sm uppercase tracking-widest text-gold">Contact</h3>
+      <ul class="mt-4 space-y-3 text-sm text-cream-muted">
+        <li>
+          <a
+            href={telHref}
+            class="flex items-center gap-2 transition-colors hover:text-gold"
+          >
+            <Icon name="phone" size={16} />
+            {site.contact.phonePrimary}
+          </a>
+        </li>
+        <li>
+          <a
+            href={`mailto:${site.contact.email}`}
+            class="flex items-center gap-2 transition-colors hover:text-gold"
+          >
+            <Icon name="mail" size={16} />
+            {site.contact.email}
+          </a>
+        </li>
+        <li class="flex items-center gap-2">
+          <Icon name="map-pin" size={16} />
+          {site.contact.address}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Quick links + socials -->
+    <div>
+      <h3 class="text-sm uppercase tracking-widest text-gold">Explore</h3>
+      <ul class="mt-4 space-y-2 text-sm text-cream-muted">
+        <li><a class="transition-colors hover:text-gold" href="/services">Services</a></li>
+        <li><a class="transition-colors hover:text-gold" href="/projects">Projects</a></li>
+        <li><a class="transition-colors hover:text-gold" href="/about">About</a></li>
+        <li><a class="transition-colors hover:text-gold" href="/contact">Request a Quote</a></li>
+      </ul>
+
+      {
+        activeSocials.length > 0 && (
+          <div class="mt-6 flex gap-3">
+            {activeSocials.map((s) => (
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.platform}
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-charcoal-500 text-cream-muted transition-colors hover:border-gold hover:text-gold"
+              >
+                <Icon name={s.platform} size={18} />
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </div>
+
+  <div class="border-t border-charcoal-700">
+    <div
+      class="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-cream-muted sm:flex-row"
+    >
+      <p>&copy; {year} {site.company.legalName}. All rights reserved.</p>
+      <p>{site.company.tagline}</p>
+    </div>
+  </div>
+</footer>

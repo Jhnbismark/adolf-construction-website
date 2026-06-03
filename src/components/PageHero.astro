@@ -1,0 +1,38 @@
+---
+/**
+ * PageHero.astro — compact header band for inner pages
+ * (Services, Projects, About, Contact). Eyebrow + title + lead text.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section
+  class="relative isolate overflow-hidden border-b border-charcoal-600 bg-charcoal-900"
+>
+  <!-- Soft gold spotlight + subtle grid feel for depth -->
+  <div class="glow-spot -right-20 -top-24 h-[26rem] w-[26rem] opacity-40"></div>
+  <div
+    class="absolute inset-0 -z-10 bg-[radial-gradient(120%_120%_at_0%_0%,rgba(201,162,39,0.06),transparent_55%)]"
+  >
+  </div>
+  <div class="relative container-x py-20 md:py-28">
+    <p class="eyebrow fade-up fade-up-1">{eyebrow}</p>
+    <h1
+      class="fade-up fade-up-2 mt-4 text-4xl font-bold uppercase text-cream sm:text-5xl md:text-6xl"
+    >
+      {title}
+    </h1>
+    {
+      lead && (
+        <p class="fade-up fade-up-3 mt-6 max-w-2xl text-lg leading-relaxed text-cream-muted sm:text-xl">
+          {lead}
+        </p>
+      )
+    }
+  </div>
+</section>

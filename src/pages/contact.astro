@@ -1,0 +1,223 @@
+---
+/**
+ * Contact (/contact) — contact details from site.ts plus a "Request a Quote"
+ * form wired to Formspree (static-friendly, no backend).
+ *
+ * The form posts to https://formspree.io/f/<formspreeId>. Replace the
+ * formspreeId in src/data/site.ts with a real ID from formspree.io.
+ * Submission is handled with a small fetch() so we can show an inline
+ * success message without a page reload.
+ */
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site.ts";
+
+const title = `Contact Us | ${site.company.shortName}`;
+const description =
+  "Get in touch with Adolf Construction & Logistics for construction, materials supply, and logistics across Uganda. Request a free, no-obligation quote.";
+
+// Formspree endpoint. Placeholder ID lives in site.ts (TODO: replace YOUR_FORM_ID).
+const formspreeEndpoint = `https://formspree.io/f/${site.contact.formspreeId}`;
+
+const telPrimary = `tel:${site.contact.phonePrimary.replace(/\s+/g, "")}`;
+const telSecondary = site.contact.phoneSecondary
+  ? `tel:${site.contact.phoneSecondary.replace(/\s+/g, "")}`
+  : "";
+
+// Build the service <option> list from the same source of truth.
+const serviceOptions = site.services.map((s) => s.name);
+---
+
+<Layout title={title} description={description}>
+  <PageHero
+    eyebrow="Get In Touch"
+    title="Contact Us"
+    lead="Tell us about your project and we'll respond with a clear, honest quote. No obligation."
+  />
+
+  <section class="py-24">
+    <div class="reveal container-x grid gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <!-- ===== Contact details ===== -->
+      <div>
+        <h2 class="text-2xl font-semibold text-cream">Reach Us Directly</h2>
+        <ul class="mt-8 space-y-7">
+          <li class="flex gap-4">
+            <span class="mt-1 shrink-0 text-gold"><Icon name="phone" size={22} /></span>
+            <div>
+              <p class="text-sm uppercase tracking-widest text-cream-muted">Phone</p>
+              <a href={telPrimary} class="text-lg text-cream transition-colors hover:text-gold">
+                {site.contact.phonePrimary}
+              </a>
+              {
+                telSecondary && (
+                  <a href={telSecondary} class="block text-lg text-cream transition-colors hover:text-gold">
+                    {site.contact.phoneSecondary}
+                  </a>
+                )
+              }
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-1 shrink-0 text-gold"><Icon name="mail" size={22} /></span>
+            <div>
+              <p class="text-sm uppercase tracking-widest text-cream-muted">Email</p>
+              <a href={`mailto:${site.contact.email}`} class="text-lg text-cream transition-colors hover:text-gold">
+                {site.contact.email}
+              </a>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-1 shrink-0 text-gold"><Icon name="map-pin" size={22} /></span>
+            <div>
+              <p class="text-sm uppercase tracking-widest text-cream-muted">Office</p>
+              <p class="text-lg text-cream">{site.contact.address}</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="mt-1 shrink-0 text-gold"><Icon name="clock" size={22} /></span>
+            <div>
+              <p class="text-sm uppercase tracking-widest text-cream-muted">Hours</p>
+              <p class="text-lg text-cream">{site.contact.hours}</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ===== Quote form ===== -->
+      <div
+        class="relative rounded-md border border-charcoal-600 bg-gradient-to-b from-charcoal-800 to-charcoal-900 p-7 shadow-[0_24px_60px_-18px_rgba(0,0,0,0.75)] sm:p-9"
+      >
+        <!-- Gold top accent -->
+        <span
+          class="absolute inset-x-0 top-0 h-0.5 rounded-t-md"
+          style="background: var(--gradient-gold);"
+        ></span>
+        <h2 class="text-2xl font-semibold text-cream">Request a Quote</h2>
+        <p class="mt-2 text-sm text-cream-muted">
+          Fill in the form and we'll get back to you shortly.
+        </p>
+
+        <form
+          id="quote-form"
+          action={formspreeEndpoint}
+          method="POST"
+          class="mt-7 space-y-5"
+        >
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="name" class="mb-1.5 block text-sm text-cream-muted">Full name *</label>
+              <input
+                id="name" name="name" type="text" required autocomplete="name"
+                class="form-field w-full rounded-md border border-charcoal-500 bg-charcoal-800 px-4 py-3 text-cream"
+              />
+            </div>
+            <div>
+              <label for="phone" class="mb-1.5 block text-sm text-cream-muted">Phone *</label>
+              <input
+                id="phone" name="phone" type="tel" required autocomplete="tel"
+                class="form-field w-full rounded-md border border-charcoal-500 bg-charcoal-800 px-4 py-3 text-cream"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="email" class="mb-1.5 block text-sm text-cream-muted">Email *</label>
+            <input
+              id="email" name="email" type="email" required autocomplete="email"
+              class="form-field w-full rounded-md border border-charcoal-500 bg-charcoal-800 px-4 py-3 text-cream"
+            />
+          </div>
+
+          <div>
+            <label for="service" class="mb-1.5 block text-sm text-cream-muted">Service of interest</label>
+            <select
+              id="service" name="service"
+              class="form-field w-full rounded-md border border-charcoal-500 bg-charcoal-800 px-4 py-3 text-cream"
+            >
+              <option value="">Select a service…</option>
+              {serviceOptions.map((name) => <option value={name}>{name}</option>)}
+              <option value="Other">Other / Not sure yet</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="message" class="mb-1.5 block text-sm text-cream-muted">Project details *</label>
+            <textarea
+              id="message" name="message" rows="5" required
+              class="form-field w-full rounded-md border border-charcoal-500 bg-charcoal-800 px-4 py-3 text-cream"
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full">
+            Send Request
+            <Icon name="arrow-right" size={18} />
+          </button>
+
+          <!-- Status messages (toggled by the script) -->
+          <p id="form-success" class="hidden rounded-sm border border-gold/50 bg-gold/10 px-4 py-3 text-sm text-gold" role="status">
+            Thank you — your request has been sent. We'll be in touch soon.
+          </p>
+          <p id="form-error" class="hidden rounded-sm border border-red-500/50 bg-red-500/10 px-4 py-3 text-sm text-red-300" role="alert">
+            Sorry, something went wrong. Please call or email us directly.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Premium form fields: smooth gold focus with a soft glow ring */
+  .form-field {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease,
+      background-color 0.25s ease;
+  }
+  .form-field:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    background-color: var(--color-charcoal-700);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.18);
+  }
+  .form-field::placeholder {
+    color: color-mix(in srgb, var(--color-cream-muted) 60%, transparent);
+  }
+</style>
+
+<script>
+  // Contact form interaction — submits to Formspree via fetch so we can show
+  // an inline success message without leaving the page. The one form-related
+  // script permitted by the build spec.
+  const form = document.getElementById("quote-form") as HTMLFormElement | null;
+  const success = document.getElementById("form-success");
+  const error = document.getElementById("form-error");
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    success?.classList.add("hidden");
+    error?.classList.add("hidden");
+
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+
+      if (response.ok) {
+        form.reset();
+        success?.classList.remove("hidden");
+        success?.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        error?.classList.remove("hidden");
+      }
+    } catch {
+      error?.classList.remove("hidden");
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+</script>

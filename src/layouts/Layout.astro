@@ -1,0 +1,115 @@
+---
+/**
+ * Layout.astro — base HTML shell for every page.
+ *
+ * Handles all <head> concerns: SEO title/description (per-page via props,
+ * falling back to site defaults), Open Graph + Twitter tags, fonts, favicon,
+ * and the global stylesheet. Renders the shared Header and Footer around
+ * the page <slot/>.
+ */
+import { site } from "../data/site.ts";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+interface Props {
+  /** Page-specific <title>. Falls back to the site default. */
+  title?: string;
+  /** Page-specific meta description. Falls back to the site default. */
+  description?: string;
+  /** Optional social-share image (absolute or site-relative). */
+  ogImage?: string;
+}
+
+const {
+  title = site.seo.defaultTitle,
+  description = site.seo.defaultDescription,
+  ogImage = "/logo.png",
+} = Astro.props;
+
+// Build an absolute canonical URL when a site URL is configured.
+const canonicalURL = new URL(Astro.url.pathname, site.seo.siteUrl).href;
+const ogImageURL = new URL(ogImage, site.seo.siteUrl).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Favicon (uses the client logo at /public/logo.png) -->
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Theme color for mobile browser chrome -->
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <!-- Fonts: Oswald (display) + Work Sans (body), via Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-charcoal-950 text-cream">
+    <!-- Cinematic film-grain overlay (purely decorative) -->
+    <div class="grain-overlay" aria-hidden="true"></div>
+
+    <Header />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Scroll-triggered reveal. Elements with class "reveal" fade/slide in
+      // once when they enter the viewport. Respects reduced-motion and
+      // degrades gracefully if IntersectionObserver is unavailable.
+      const reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      const items = document.querySelectorAll<HTMLElement>(".reveal");
+
+      if (reduce || !("IntersectionObserver" in window)) {
+        items.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,423 @@
+/* ============================================================
+ *  GLOBAL STYLES — Adolf Construction & Logistics
+ *  Tailwind v4 (CSS-first config). Brand theme lives in @theme.
+ *  Premium design system: cinematic depth, metallic gold,
+ *  refined typography, glass, and restrained scroll motion.
+ * ============================================================ */
+
+@import "tailwindcss";
+
+/* ----------------------------------------------------------------
+ *  Brand theme tokens
+ *  These generate Tailwind utilities, e.g.  bg-charcoal-900,
+ *  text-gold, font-display, etc.
+ *  Palette: deep charcoal/near-black backgrounds + gold/bronze
+ *  accent (echoing the logo's gold ring) + clean off-white text.
+ * ---------------------------------------------------------------- */
+@theme {
+  /* Charcoal / near-black scale (subtly warm, not flat grey) */
+  --color-charcoal-950: #0a0908;
+  --color-charcoal-900: #100e0c;
+  --color-charcoal-800: #16130f;
+  --color-charcoal-700: #1e1a15;
+  --color-charcoal-600: #2a251e;
+  --color-charcoal-500: #38322a;
+
+  /* Gold / bronze accent (the brand mark) */
+  --color-gold-300: #ecd590;
+  --color-gold-200: #f5e6b8;
+  --color-gold: #c9a227;
+  --color-gold-600: #a8851d;
+  --color-gold-700: #8a6c16;
+
+  /* Off-white text */
+  --color-cream: #f6f3ec;
+  --color-cream-muted: #b9b3a6;
+
+  /* Fonts — Oswald (architectural display) + Work Sans (body).
+     Inter is deliberately avoided per the brand direction. */
+  --font-display: "Oswald", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Work Sans", system-ui, -apple-system, sans-serif;
+
+  /* Easing + shadow tokens for a consistent, expensive feel */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-gold-glow: 0 0 0 1px rgba(201, 162, 39, 0.12),
+    0 18px 50px -12px rgba(201, 162, 39, 0.28);
+  --shadow-elevate: 0 24px 60px -18px rgba(0, 0, 0, 0.75);
+}
+
+/* Metallic gold gradient reused across the site */
+@layer base {
+  :root {
+    --gradient-gold: linear-gradient(
+      135deg,
+      #8a6c16 0%,
+      #c9a227 28%,
+      #f5e6b8 52%,
+      #c9a227 74%,
+      #8a6c16 100%
+    );
+  }
+}
+
+/* ----------------------------------------------------------------
+ *  Base element defaults
+ * ---------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-charcoal-950);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Visible focus ring for keyboard users (accessibility) */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Refined text selection */
+::selection {
+  background: var(--color-gold);
+  color: var(--color-charcoal-950);
+}
+
+/* Custom scrollbar (subtle, on-brand) */
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-charcoal-500) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-charcoal-500);
+    border-radius: 999px;
+    border: 2px solid var(--color-charcoal-950);
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--color-gold-700);
+  }
+}
+
+/* Fine film-grain overlay for cinematic depth (applied via Layout) */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ----------------------------------------------------------------
+ *  Reusable component classes
+ * ---------------------------------------------------------------- */
+@layer components {
+  /* Constrained content width */
+  .container-x {
+    width: 100%;
+    max-width: 80rem; /* 1280px */
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  /* Thin gold divider / section motif (with a soft glow) */
+  .gold-rule {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--color-gold),
+      transparent
+    );
+    box-shadow: 0 0 18px -2px rgba(201, 162, 39, 0.35);
+  }
+
+  /* Small gold eyebrow label above section headings — with a lead dash */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.32em;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-gold-300);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: linear-gradient(to right, var(--color-gold), transparent);
+  }
+
+  /* Metallic gold gradient text */
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-size: 200% auto;
+  }
+
+  /* Fluid display headline */
+  .display-xl {
+    font-size: clamp(2.6rem, 7vw, 5.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+
+  /* Buttons */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.9rem 1.9rem;
+    border-radius: 3px;
+    overflow: hidden;
+    isolation: isolate;
+    transition: transform 0.35s var(--ease-out-soft),
+      box-shadow 0.35s var(--ease-out-soft),
+      background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  /* Shine sweep that crosses the button on hover */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      120deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    transition: transform 0.7s var(--ease-out-soft);
+  }
+  .btn:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-primary {
+    background: var(--gradient-gold);
+    background-size: 200% auto;
+    background-position: 0% center;
+    color: #1a1408;
+    box-shadow: 0 10px 30px -12px rgba(201, 162, 39, 0.55);
+  }
+  .btn-primary:hover {
+    background-position: 100% center;
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-gold-glow);
+  }
+
+  .btn-outline {
+    border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+    color: var(--color-gold-300);
+    background: color-mix(in srgb, var(--color-gold) 6%, transparent);
+    backdrop-filter: blur(2px);
+  }
+  .btn-outline:hover {
+    border-color: var(--color-gold);
+    color: #1a1408;
+    background-color: var(--color-gold);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-gold-glow);
+  }
+
+  /* Premium surface card: layered border, depth, hover glow */
+  .surface {
+    position: relative;
+    border-radius: 4px;
+    background: linear-gradient(
+      180deg,
+      var(--color-charcoal-800),
+      var(--color-charcoal-900)
+    );
+    border: 1px solid var(--color-charcoal-600);
+    transition: transform 0.45s var(--ease-out-soft),
+      border-color 0.45s var(--ease-out-soft),
+      box-shadow 0.45s var(--ease-out-soft);
+  }
+  .surface:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--color-gold) 50%, transparent);
+    box-shadow: var(--shadow-elevate),
+      0 0 0 1px color-mix(in srgb, var(--color-gold) 25%, transparent);
+  }
+
+  /* Soft radial spotlight used behind sections for depth */
+  .glow-spot {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 9999px;
+    filter: blur(80px);
+    opacity: 0.5;
+    background: radial-gradient(
+      circle,
+      rgba(201, 162, 39, 0.22),
+      transparent 70%
+    );
+  }
+}
+
+/* ----------------------------------------------------------------
+ *  Motion
+ *  Hero load fade-up + scroll-triggered reveal + Ken Burns hero.
+ *  All respect prefers-reduced-motion.
+ * ---------------------------------------------------------------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.9s var(--ease-out-soft) forwards;
+}
+.fade-up-1 {
+  animation-delay: 0.1s;
+}
+.fade-up-2 {
+  animation-delay: 0.25s;
+}
+.fade-up-3 {
+  animation-delay: 0.42s;
+}
+.fade-up-4 {
+  animation-delay: 0.6s;
+}
+
+/* Scroll-triggered reveal — JS adds .is-visible (see Layout.astro) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease-out-soft),
+    transform 0.8s var(--ease-out-soft);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Stagger children when the container reveals */
+.reveal[data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+}
+.reveal[data-reveal-stagger].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+.reveal[data-reveal-stagger].is-visible > *:nth-child(2) {
+  transition-delay: 0.08s;
+}
+.reveal[data-reveal-stagger].is-visible > *:nth-child(3) {
+  transition-delay: 0.16s;
+}
+.reveal[data-reveal-stagger].is-visible > *:nth-child(4) {
+  transition-delay: 0.24s;
+}
+.reveal[data-reveal-stagger].is-visible > *:nth-child(5) {
+  transition-delay: 0.32s;
+}
+.reveal[data-reveal-stagger].is-visible > *:nth-child(6) {
+  transition-delay: 0.4s;
+}
+
+/* Slow cinematic zoom for the hero background */
+@keyframes ken-burns {
+  from {
+    transform: scale(1.12) translateY(0);
+  }
+  to {
+    transform: scale(1) translateY(-1.5%);
+  }
+}
+.ken-burns {
+  animation: ken-burns 18s var(--ease-out-soft) forwards;
+}
+
+/* Gentle bob for the scroll cue */
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 1;
+  }
+}
+.scroll-cue {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .fade-up,
+  .reveal,
+  .reveal[data-reveal-stagger] > * {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .ken-burns,
+  .scroll-cue {
+    animation: none !important;
+  }
+  * {
+    transition: none !important;
+  }
+}

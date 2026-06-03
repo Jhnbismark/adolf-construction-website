@@ -8,6 +8,7 @@
  * vanilla toggle at the bottom of this file.
  */
 import { site } from "../data/site.ts";
+import { withBase } from "../lib/base.ts";
 
 const nav = [
   { href: "/", label: "Home" },
@@ -17,8 +18,12 @@ const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
-// Highlight the active link. Normalise trailing slashes for matching.
-const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+// Highlight the active link. Strip the configured base from the current path
+// first so matching works the same at "/" (dev) and under a Pages sub-path.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+let path = Astro.url.pathname;
+if (base && path.startsWith(base)) path = path.slice(base.length);
+path = path.replace(/\/+$/, "") || "/";
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
 ---
@@ -40,7 +45,7 @@ const isActive = (href: string) =>
   >
     <!-- Logo / brand -->
     <a
-      href="/"
+      href={withBase("/")}
       class="group flex items-center gap-3 shrink-0"
       aria-label={`${site.company.name} — home`}
     >
@@ -49,7 +54,7 @@ const isActive = (href: string) =>
           class="absolute inset-0 -z-10 rounded-full bg-gold/25 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"
         ></span>
         <img
-          src="/logo.png"
+          src={withBase("/logo.png")}
           alt={`${site.company.name} logo`}
           width="64"
           height="64"
@@ -68,7 +73,7 @@ const isActive = (href: string) =>
       {
         nav.map((item) => (
           <a
-            href={item.href}
+            href={withBase(item.href)}
             aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
               "nav-link relative font-display text-sm uppercase tracking-widest transition-colors hover:text-gold",
@@ -79,7 +84,7 @@ const isActive = (href: string) =>
           </a>
         ))
       }
-      <a href="/contact" class="btn btn-primary !py-2.5 !px-5 !text-sm">
+      <a href={withBase("/contact")} class="btn btn-primary !py-2.5 !px-5 !text-sm">
         Request a Quote
       </a>
     </nav>
@@ -138,7 +143,7 @@ const isActive = (href: string) =>
       {
         nav.map((item) => (
           <a
-            href={item.href}
+            href={withBase(item.href)}
             aria-current={isActive(item.href) ? "page" : undefined}
             class:list={[
               "border-b border-charcoal-700 py-3 font-display text-sm uppercase tracking-widest transition-colors hover:text-gold",
@@ -149,7 +154,7 @@ const isActive = (href: string) =>
           </a>
         ))
       }
-      <a href="/contact" class="btn btn-primary mt-4 w-full">Request a Quote</a>
+      <a href={withBase("/contact")} class="btn btn-primary mt-4 w-full">Request a Quote</a>
     </div>
   </nav>
 </header>

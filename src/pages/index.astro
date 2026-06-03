@@ -9,6 +9,7 @@ import ServiceCard from "../components/ServiceCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Icon from "../components/Icon.astro";
 import { site } from "../data/site.ts";
+import { withBase } from "../lib/base.ts";
 
 // Show the first three services on the home overview, all six on /services.
 const featuredServices = site.services.slice(0, 3);
@@ -16,7 +17,7 @@ const featuredServices = site.services.slice(0, 3);
 const featuredProjects = site.projects.slice(0, 3);
 
 // A strong construction hero image — real Adolf Construction site (Kampala).
-const heroImage = "/hero.jpg";
+const heroImage = withBase("/hero.jpg");
 ---
 
 <Layout>
@@ -57,11 +58,11 @@ const heroImage = "/hero.jpg";
         {site.about.intro}
       </p>
       <div class="fade-up fade-up-4 mt-10 flex flex-wrap gap-4">
-        <a href="/contact" class="btn btn-primary">
+        <a href={withBase("/contact")} class="btn btn-primary">
           Request a Quote
           <Icon name="arrow-right" size={18} />
         </a>
-        <a href="/projects" class="btn btn-outline">View Our Work</a>
+        <a href={withBase("/projects")} class="btn btn-outline">View Our Work</a>
       </div>
     </div>
 
@@ -117,7 +118,7 @@ const heroImage = "/hero.jpg";
       </div>
 
       <div class="reveal mt-12">
-        <a href="/services" class="btn btn-outline">
+        <a href={withBase("/services")} class="btn btn-outline">
           All Services
           <Icon name="arrow-right" size={18} />
         </a>
@@ -156,7 +157,7 @@ const heroImage = "/hero.jpg";
             Projects We're Proud Of.
           </h2>
         </div>
-        <a href="/projects" class="btn btn-outline">
+        <a href={withBase("/projects")} class="btn btn-outline">
           All Projects
           <Icon name="arrow-right" size={18} />
         </a>
@@ -194,7 +195,7 @@ const heroImage = "/hero.jpg";
           honest quote.
         </p>
         <div class="mt-10 flex flex-wrap justify-center gap-4">
-          <a href="/contact" class="btn btn-primary">
+          <a href={withBase("/contact")} class="btn btn-primary">
             Request a Quote
             <Icon name="arrow-right" size={18} />
           </a>

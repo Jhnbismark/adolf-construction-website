@@ -6,6 +6,7 @@
  * gold text stays readable.
  */
 import type { Project } from "../data/site.ts";
+import { withBase } from "../lib/base.ts";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -19,7 +20,7 @@ const { project, eager = false } = Astro.props;
 <article class="surface group overflow-hidden">
   <div class="relative aspect-[4/3] overflow-hidden">
     <img
-      src={project.image}
+      src={withBase(project.image)}
       alt={`${project.title} — ${project.category}, ${project.location}`}
       loading={eager ? "eager" : "lazy"}
       decoding="async"

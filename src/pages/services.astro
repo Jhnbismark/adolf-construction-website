@@ -7,6 +7,7 @@ import PageHero from "../components/PageHero.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import Icon from "../components/Icon.astro";
 import { site } from "../data/site.ts";
+import { withBase } from "../lib/base.ts";
 
 const title = `Our Services | ${site.company.shortName}`;
 const description =
@@ -41,7 +42,7 @@ const description =
       <p class="max-w-xl text-cream-muted">
         Tell us about your project and we'll recommend the right approach.
       </p>
-      <a href="/contact" class="btn btn-primary">
+      <a href={withBase("/contact")} class="btn btn-primary">
         Request a Quote
         <Icon name="arrow-right" size={18} />
       </a>

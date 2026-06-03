@@ -4,6 +4,7 @@
  * (only the non-empty ones from site.ts), and a dynamic-year copyright.
  */
 import { site } from "../data/site.ts";
+import { withBase } from "../lib/base.ts";
 import Icon from "./Icon.astro";
 
 const year = new Date().getFullYear();
@@ -22,7 +23,7 @@ const telHref = `tel:${site.contact.phonePrimary.replace(/\s+/g, "")}`;
     <div>
       <div class="flex items-center gap-3">
         <img
-          src="/logo.png"
+          src={withBase("/logo.png")}
           alt={`${site.company.name} logo`}
           width="56"
           height="56"
@@ -71,10 +72,10 @@ const telHref = `tel:${site.contact.phonePrimary.replace(/\s+/g, "")}`;
     <div>
       <h3 class="text-sm uppercase tracking-widest text-gold">Explore</h3>
       <ul class="mt-4 space-y-2 text-sm text-cream-muted">
-        <li><a class="transition-colors hover:text-gold" href="/services">Services</a></li>
-        <li><a class="transition-colors hover:text-gold" href="/projects">Projects</a></li>
-        <li><a class="transition-colors hover:text-gold" href="/about">About</a></li>
-        <li><a class="transition-colors hover:text-gold" href="/contact">Request a Quote</a></li>
+        <li><a class="transition-colors hover:text-gold" href={withBase("/services")}>Services</a></li>
+        <li><a class="transition-colors hover:text-gold" href={withBase("/projects")}>Projects</a></li>
+        <li><a class="transition-colors hover:text-gold" href={withBase("/about")}>About</a></li>
+        <li><a class="transition-colors hover:text-gold" href={withBase("/contact")}>Request a Quote</a></li>
       </ul>
 
       {

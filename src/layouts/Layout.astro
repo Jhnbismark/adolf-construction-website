@@ -8,6 +8,7 @@
  * the page <slot/>.
  */
 import { site } from "../data/site.ts";
+import { withBase } from "../lib/base.ts";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
@@ -45,8 +46,8 @@ const ogImageURL = new URL(ogImage, site.seo.siteUrl).href;
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Favicon (uses the client logo at /public/logo.png) -->
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="icon" type="image/png" href={withBase("/logo.png")} />
+    <link rel="apple-touch-icon" href={withBase("/logo.png")} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />

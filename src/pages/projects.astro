@@ -7,6 +7,7 @@ import PageHero from "../components/PageHero.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Icon from "../components/Icon.astro";
 import { site } from "../data/site.ts";
+import { withBase } from "../lib/base.ts";
 
 const title = `Our Projects | ${site.company.shortName}`;
 const description =
@@ -42,7 +43,7 @@ const description =
       <h2 class="max-w-2xl text-3xl font-bold uppercase text-cream sm:text-4xl">
         Your project <span class="text-gradient-gold">could be next.</span>
       </h2>
-      <a href="/contact" class="btn btn-primary">
+      <a href={withBase("/contact")} class="btn btn-primary">
         Start a Conversation
         <Icon name="arrow-right" size={18} />
       </a>
